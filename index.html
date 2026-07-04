@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dragon Slayer</title>
+<meta name="description" content="Rise, fight every dragon, and become legend.">
+<meta name="theme-color" content="#0d0912">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-512.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- TITLE -->
+  <section id="screen-title" class="screen active">
+    <div class="title-wrap">
+      <h1 class="game-title">🐉 Dragon Slayer</h1>
+      <p class="game-subtitle">Rise. Fight. Become legend.</p>
+      <div class="title-buttons">
+        <button id="new-game-btn" class="btn primary large">New Game</button>
+        <button id="continue-btn" class="btn large">Continue</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAME -->
+  <section id="screen-name" class="screen">
+    <div class="panel narrow">
+      <h2>What is your name, hero?</h2>
+      <form id="name-form">
+        <input id="name-input" type="text" maxlength="16" placeholder="Enter your name" autocomplete="off" required />
+        <button type="submit" class="btn primary large">Confirm</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- JOB SELECT -->
+  <section id="screen-job" class="screen">
+    <div class="panel wide">
+      <h2>Choose Your Path</h2>
+      <div id="job-cards" class="job-grid"></div>
+    </div>
+  </section>
+
+  <!-- GENERIC STORY SCREEN -->
+  <section id="screen-story" class="screen">
+    <div class="panel narrow story-panel">
+      <h2 id="story-title"></h2>
+      <div id="story-text" class="story-text"></div>
+      <button id="story-continue-btn" class="btn primary large">Continue</button>
+    </div>
+  </section>
+
+  <!-- HUB -->
+  <section id="screen-hub" class="screen">
+    <div class="panel narrow">
+      <h2>Old Rowan's Map</h2>
+      <div class="hub-info">
+        <p><strong id="hub-name"></strong> — Level <span id="hub-level"></span> <span id="hub-job"></span></p>
+        <p>Gold: <span id="hub-gold"></span> 🪙</p>
+      </div>
+      <p id="hub-next-label" class="hub-next"></p>
+      <div class="hub-buttons">
+        <button id="hub-armory-btn" class="btn large">Armory</button>
+        <button id="hub-fight-btn" class="btn primary large">Set Out</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARMORY -->
+  <section id="screen-armory" class="screen">
+    <div class="panel wide">
+      <h2>Armory <span class="gold-tag">🪙 <span id="armory-gold"></span></span></h2>
+
+      <h3>Your Weapons</h3>
+      <div id="armory-weapons" class="item-grid"></div>
+      <h3>Your Armor</h3>
+      <div id="armory-armors" class="item-grid"></div>
+      <h3>Your Accessories</h3>
+      <div id="armory-accessories" class="item-grid"></div>
+
+      <hr/>
+      <h3>Shop — Weapons</h3>
+      <div id="shop-weapons" class="item-grid"></div>
+      <h3>Shop — Armor</h3>
+      <div id="shop-armors" class="item-grid"></div>
+      <h3>Shop — Accessories</h3>
+      <div id="shop-accessories" class="item-grid"></div>
+      <h3>Shop — Items</h3>
+      <div id="shop-items" class="item-grid"></div>
+
+      <button id="armory-back-btn" class="btn primary large">Back to Map</button>
+    </div>
+  </section>
+
+  <!-- BATTLE -->
+  <section id="screen-battle" class="screen">
+    <div id="battle-theme" class="battle-bg">
+      <div id="tutorial-hint" class="tutorial-hint">
+        <strong>Tutorial:</strong> <em>Attack</em> deals basic damage. Your <em>Skill</em> costs MP but hits harder.
+        <em>Item</em> lets you heal or restore MP. <em>Defend</em> halves incoming damage this round.
+      </div>
+
+      <div class="combat-row">
+        <div class="combatant player-side">
+          <div id="player-emoji" class="portrait">🧙‍♂️</div>
+          <div id="player-name-label" class="combatant-name"></div>
+          <div class="bar hp-bar"><div id="player-hp-bar" class="bar-fill hp-fill"></div></div>
+          <div class="bar-text" id="player-hp-text"></div>
+          <div class="bar mp-bar"><div id="player-mp-bar" class="bar-fill mp-fill"></div></div>
+          <div class="bar-text" id="player-mp-text"></div>
+        </div>
+
+        <div class="vs-label">VS</div>
+
+        <div class="combatant enemy-side">
+          <div id="enemy-emoji" class="portrait enemy-portrait"></div>
+          <div id="enemy-name" class="combatant-name"></div>
+          <div class="bar hp-bar"><div id="enemy-hp-bar" class="bar-fill hp-fill"></div></div>
+          <div class="bar-text" id="enemy-hp-text"></div>
+        </div>
+      </div>
+
+      <div id="battle-log" class="battle-log"></div>
+
+      <div class="battle-actions">
+        <button id="attack-btn" class="btn action-btn">⚔️ Attack</button>
+        <button id="skill-btn" class="btn action-btn">Skill</button>
+        <button id="defend-btn" class="btn action-btn">🛡️ Defend</button>
+      </div>
+      <div id="item-menu" class="item-menu"></div>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-gameover" class="screen">
+    <div class="panel narrow">
+      <h2>You Have Fallen</h2>
+      <p>The dragon proved too strong this time... but a hero's story rarely ends here.</p>
+      <div class="hub-buttons">
+        <button id="retry-btn" class="btn primary large">Retry Battle</button>
+        <button id="giveup-btn" class="btn large">Return to Map</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
